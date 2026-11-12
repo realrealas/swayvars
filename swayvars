@@ -5,7 +5,7 @@ getswayvars() {
 	prefix="${*:-}"
 
 	local -a logs
-	readarray -t logs < <(sway --validate --verbose &>)
+	readarray -t logs < <(sway --validate --verbose 2>&1)
 
 	local pattern
 	pattern='[[:blank:]]*set[[:blank:]]*\$([[:graph:]]+)[[:blank:]]*(.+)$'
