@@ -5,7 +5,7 @@ getswayvars() {
 	prefix="${*:-}"
 
 	local -a logs
-	readarray -t logs < <(sway --validate --verbose 2>&1)
+	readarray -t logs < <(sway --validate --verbose &>)
 
 	local pattern
 	pattern='[[:blank:]]*set[[:blank:]]*\$([[:graph:]]+)[[:blank:]]*(.+)$'
@@ -20,9 +20,9 @@ getswayvars() {
 			SWAYVARS+=(["$key"]="$value")
 		fi
 	done
-	 
+
 	echo "${SWAYVARS[@]@A}"
-	return
+	return 0
 }
 
 # If not return, then not in function or script (so called directly)
